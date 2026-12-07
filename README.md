@@ -1,4 +1,7 @@
-# Modern Data Stack: Weather Lakehouse & BI Dashboard (Python, Parquet, DuckDB, dbt & Streamlit)
+# Modern Data Stack: Weather Lakehouse & BI Dashboard
+
+🚀 **[View Live Interactive Dashboard](https://streamlit.app)**
+
 
 An end-to-end data engineering and analytics project demonstrating the full modern data lifecycle—from API ingestion and columnar Parquet storage to dbt SQL modeling, automated data quality tests, GitHub Actions CI/CD, and an interactive Streamlit BI dashboard.
 
