@@ -1,7 +1,8 @@
-name: 'weather_dbt'
+﻿name: 'weather_dbt'
 version: '1.0.0'
 profile: 'weather_dbt'
 model-paths: ['models']
+snapshot-paths: ['snapshots']
 
 models:
   weather_dbt:
