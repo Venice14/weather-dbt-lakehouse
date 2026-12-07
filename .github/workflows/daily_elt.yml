@@ -1,0 +1,31 @@
+name: Daily Modern Data Stack ELT
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+  push:
+
+jobs:
+  run-elt-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python and dbt dependencies
+        run: pip install requests pandas pyarrow dbt-duckdb
+
+      - name: Extract and Load to Parquet Data Lake
+        run: python load_duckdb.py
+
+      - name: Transform and Test with dbt in DuckDB
+        working-directory: weather_dbt
+        run: |
+          dbt debug --profiles-dir .
+          dbt build --profiles-dir .
