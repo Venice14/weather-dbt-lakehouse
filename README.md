@@ -1,22 +1,19 @@
-# Modern Data Stack: Weather Lakehouse with Python, Parquet, DuckDB & dbt
+# Modern Data Stack: Weather Lakehouse & BI Dashboard (Python, Parquet, DuckDB, dbt & Streamlit)
 
-An end-to-end analytics engineering project demonstrating the modern ELT (Extract, Load, Transform) pattern. Python extracts live weather forecasts into a Parquet data lake, and dbt transforms the raw data into a tested Star Schema inside DuckDB.
+An end-to-end data engineering and analytics project demonstrating the full modern data lifecycle—from API ingestion and columnar Parquet storage to dbt SQL modeling, automated data quality tests, GitHub Actions CI/CD, and an interactive Streamlit BI dashboard.
 
 ## Architecture
-1. **Extract & Load (load_duckdb.py):** Pulls live 7-day hourly weather forecasts for Guinobatan, Legazpi, and Manila from the Open-Meteo REST API and writes columnar Parquet files (
+1. **Extract & Load (load_duckdb.py):** Pulls live 7-day hourly weather forecasts for Guinobatan, Legazpi, and Manila from the Open-Meteo REST API into a Parquet data lake (
 aw_weather_hourly.parquet).
-2. **Modular SQL Transformations (weather_dbt/models/):**
-   - dim_locations.sql: Dimension table of distinct Philippine cities and coordinates.
-   - act_weather_hourly.sql: Hourly weather fact table read directly from Parquet.
-   - mart_daily_weather.sql: Materialized analytics table aggregating daily min, max, and average temperatures per city.
-3. **Automated Data Quality (weather_dbt/models/schema.yml):** Enforces unique and 
-ot_null tests across keys and metrics via dbt build.
+2. **Modular SQL Modeling (weather_dbt/models/):** Transforms raw Parquet records into dim_locations, act_weather_hourly, and a materialized mart_daily_weather table inside DuckDB.
+3. **Automated Data Quality & CI/CD (.github/workflows/daily_elt.yml):** Enforces unique and 
+ot_null tests via dbt build and runs daily at 00:00 UTC (8:00 AM PHT).
+4. **Interactive BI Dashboard (dashboard.py):** Queries mart_daily_weather from DuckDB to render interactive Plotly temperature trends, KPI cards, and city filters in Streamlit.
 
 ## How to Run
 `ash
-pip install requests pandas pyarrow
+pip install requests pandas pyarrow dbt-duckdb streamlit plotly
 python load_duckdb.py
-cd weather_dbt
-dbt build --profiles-dir .
-dbt show --select mart_daily_weather --profiles-dir .
+cd weather_dbt && dbt build --profiles-dir . && cd ..
+streamlit run dashboard.py
 `
