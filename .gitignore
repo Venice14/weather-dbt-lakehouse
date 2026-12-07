@@ -1,0 +1,5 @@
+*.duckdb
+*.duckdb.wal
+*.parquet
+weather_dbt/target/
+weather_dbt/logs/
